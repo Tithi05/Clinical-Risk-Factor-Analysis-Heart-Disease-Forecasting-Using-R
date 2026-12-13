@@ -4,6 +4,24 @@ author: "Tithi Mitra"
 date: "2026-12-13"
 output: html_document
 ---
+
+### 1. Objectives of the Project
+- To explore clinical attributes and identify key risk factors associated with heart disease.
+- To build a statistical predictive model capable of forecasting heart disease presence with high accuracy.
+
+### 2. Dataset Overview
+- *Source & Structure:* Clinical heart disease dataset containing patient health metrics (age, sex, cp, trestbps, chol, thalach, ca, thal, and target).
+- *Target Variable:* Binary outcome (target), indicating the presence (1) or absence (0) of heart disease.
+
+### 3. Data Cleaning & Preprocessing
+- Checked for missing values (NA) across all clinical variables to ensure data integrity.
+- Converted categorical variables (sex, cp, fbs, restecg, exang, slope, ca, thal, and target) into factors using as.factor().
+
+### 4. Exploratory Data Analysis (EDA) & Statistical Methodology
+- *Descriptive Analysis:* Used summary() and str() to examine distributions and class balance (table(target)).
+- *Predictive Modeling:* Applied *Binary Logistic Regression* (glm() with binomial family) on a train-test split to estimate the probability of heart disease.
+
+### 5. R Implementation & Output
 ```{r}
 data_0 = read.csv(file.choose(),header=T)
 View(data_0)
@@ -41,6 +59,11 @@ print(evaluation_table)
 accuracy <- sum(diag(evaluation_table))/ sum(evaluation_table)
 cat("Accuracy :",round(accuracy * 100,2), "%\n") #Accuracy check
 ```
-### Interpretation
+### 6. Model Evaluation
+- *Confusion Matrix & Accuracy:* Evaluated out-of-sample predictions on the test dataset using a confusion matrix, achieving an overall accuracy of *83.52%*.
+
+### 7. Interpretation
 In this project a predictive logistic model was succesfully built with basic R package & the accuracy is 83.52%.It highlights that sex,cp,ca play most staistically significant roles in predicting heart disease.As in medical data analytics the accuracy abpve 80% is considered highly relevent then this model is highly acceptable for decision-making.
 
+### 8. Conclusion
+The logistic regression model effectively captures critical cardiovascular risk factors and provides a reliable, interpretable baseline for early heart disease screening. Future improvements could involve testing ensemble methods (such as Random Forest) or cross-validation to further enhance predictive stability.
